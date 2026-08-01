@@ -34,6 +34,15 @@ import torch
 import torch
 import math
 import genesis as gs
+
+# Monkey-patch pyigl.signed_distance to handle version >= 2.3.0 returning 4 values instead of 3
+try:
+    import pyigl as _igl
+    _igl_signed_distance = _igl.signed_distance
+    _igl.signed_distance = lambda *args, **kwargs: _igl_signed_distance(*args, **kwargs)[:3]
+except ImportError:
+    pass
+
 from genesis.utils.geom import quat_to_xyz, transform_by_quat, inv_quat, transform_quat_by_quat
 from legged_gym.utils import gymutil
 # Base class for RL tasks
